@@ -1,0 +1,5 @@
+# Las fotos subidas por los usuarios se guardan aquí.
+# Por seguridad no se ejecuta ningún script en esta carpeta.
+<FilesMatch "\.(php|phtml|phar|pl|py|cgi|sh)$">
+    Require all denied
+</FilesMatch>
