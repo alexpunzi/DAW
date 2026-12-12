@@ -9,7 +9,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 // Los datos se conservan temporalmente en sesión, excepto las contraseñas
 $datos = [
     'nombre'           => post('nombre'),
-    'apellidos'        => post('apellidos'),
     'email'            => post('email'),
     'sexo'             => post('sexo'),
     'fecha_nacimiento' => post('fecha_nacimiento'),

@@ -21,6 +21,10 @@ SET time_zone = "+00:00";
 -- Database: `pibd`
 --
 
+DROP DATABASE IF EXISTS `pibd`;
+CREATE DATABASE IF NOT EXISTS `pibd` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `pibd`;
+
 -- --------------------------------------------------------
 
 --
@@ -59,13 +63,13 @@ INSERT INTO `anuncios` (`IdAnuncio`, `TAnuncio`, `TVivienda`, `FPrincipal`, `Alt
 (5, 2, 3, 'img/piso-terraza.jpg', 'Oficina luminosa en el centro financiero', 'Oficina Diáfana en Avenida Maisonnave', 1100.00, 'Oficina recién acondicionada, muy luminosa y lista para entrar a trabajar en pleno centro comercial.', 'Alicante', 1, 110, 2, 1, 4, 2015, '2026-11-10 17:20:00', 1),
 (6, 1, 1, 'img/chalet-piscina.jpg', 'Bungalow de obra nueva en Playa de San Juan', 'Bungalow Obra Nueva Playa de San Juan', 415000.00, 'Promoción de obra nueva a 500 metros de la playa con urbanización completa, piscina y pista de pádel.', 'Alicante', 1, 165, 3, 2, 1, 2026, '2026-11-20 10:10:00', 1),
 (17, 2, 4, 'img/local-alicante.jpg', 'Escaparate amplio de local comercial reformado en el centro de Alicante', 'Local comercial diáfano junto a Maisonnave', 1450.00, 'Magnífico local a pie de calle con gran escaparate, aire acondicionado por conductos, almacén trasero y aseo adaptado. Zona de altísimo paso peatonal.', 'Alicante', 1, 110, 0, 1, 0, 2005, '2026-11-24 09:15:00', 1),
-(18, 1, 1, 'img/obra-nueva-alicante.jpg', 'Fachada moderna de residencial de obra nueva con piscina en Playa de San Juan', 'Ático de obra nueva con terraza en San Juan Playa', 385000.00, 'Promoción exclusiva a 400 metros del mar. Cuenta con aerotermia, suelo radiante, cocina equipada con isla, urbanización con piscina climatizada y pista de pádel.', 'Alicante', 1, 125, 3, 2, 6, 2026, '2026-11-23 17:30:00', 5),
+(18, 1, 1, 'img/obra-nueva-alicante.jpg', 'Fachada moderna de residencial de obra nueva con piscina en Playa de San Juan', 'Ático de obra nueva con terraza en San Juan Playa', 385000.00, 'Promoción exclusiva a 400 metros del mar. Cuenta con aerotermia, suelo radiante, cocina equipada con isla, urbanización con piscina climatizada y pista de pádel.', 'Alicante', 1, 125, 3, 2, 6, 2026, '2026-11-23 17:30:00', 1),
 (19, 2, 3, 'img/oficina-madrid.jpg', 'Interior luminoso de oficina moderna con sala de reuniones acristalada en Madrid', 'Oficina ejecutiva equipada en Paseo de la Castellana', 2200.00, 'Espacio de trabajo listo para entrar, con capacidad para 15 puestos, sala de juntas insonorizada, fibra óptica simétrica y servicio de conserjería 24 horas.', 'Madrid', 1, 140, 2, 2, 4, 2018, '2026-11-20 08:45:00', 1),
 (20, 2, 5, 'img/garaje-valencia.jpg', 'Plaza de garaje amplia y de fácil maniobra en sótano iluminado en Valencia', 'Plaza de garaje para coche grande y moto en Ruzafa', 95.00, 'Plaza muy cómoda en primer sótano con puerta automática, mando a distancia, cámaras de videovigilancia y acceso peatonal con ascensor.', 'Valencia', 1, 18, 0, 0, -1, 2012, '2026-11-18 15:20:00', 1),
-(21, 2, 2, 'img/piso-alicante-alquiler.jpg', 'Salón comedor luminoso con vistas despejadas en piso de alquiler en Alicante', 'Piso reformado de 2 dormitorios junto al Mercado Central', 850.00, 'Vivienda recién pintada y totalmente amueblada, balcón exterior, cocina independiente con galería y excelente conexión con el TRAM hacia la Universidad.', 'Alicante', 1, 78, 2, 1, 3, 1998, '2026-11-15 11:00:00', 5),
+(21, 2, 2, 'img/piso-alicante-alquiler.jpg', 'Salón comedor luminoso con vistas despejadas en piso de alquiler en Alicante', 'Piso reformado de 2 dormitorios junto al Mercado Central', 850.00, 'Vivienda recién pintada y totalmente amueblada, balcón exterior, cocina independiente con galería y excelente conexión con el TRAM hacia la Universidad.', 'Alicante', 1, 78, 2, 1, 3, 1998, '2026-11-15 11:00:00', 1),
 (22, 1, 2, 'img/piso-barcelona.jpg', 'Salón con suelos hidráulicos originales y techos altos en el Eixample de Barcelona', 'Piso modernista con galería en l\'Eixample', 495000.00, 'Encantadora propiedad que conserva molduras y carpintería original restaurada. Dispone de 3 habitaciones dobles, balcón a calle tranquila y mucha luz natural.', 'Barcelona', 1, 115, 3, 2, 2, 1930, '2026-11-10 13:10:00', 1),
 (23, 1, 1, 'img/chalet-elche.jpg', 'Chalet adosado de obra nueva con jardín privado y pérgola en Elche', 'Bungalow de obra nueva con solárium y jardín', 265000.00, 'Vivienda unifamiliar de diseño contemporáneo con parcela privada, preinstalación de cargador para vehículo eléctrico y zonas verdes comunitarias.', 'Elche', 1, 135, 3, 3, 0, 2026, '2026-11-05 10:25:00', 1),
-(24, 1, 2, 'img/depto-buenos-aires.jpg', 'Departamento moderno con balcón aterrazado y parrilla en Palermo Buenos Aires', 'Departamento de 3 ambientes con balcón en Palermo Soho', 185000.00, 'Luminoso departamento al frente con balcón corrido, cocina integrada con barra de silestone, dormitorio en suite y amenities con piscina en terraza.', 'Buenos Aires', 2, 82, 2, 2, 5, 2021, '2026-10-28 18:00:00', 5),
+(24, 1, 2, 'img/depto-buenos-aires.jpg', 'Departamento moderno con balcón aterrazado y parrilla en Palermo Buenos Aires', 'Departamento de 3 ambientes con balcón en Palermo Soho', 185000.00, 'Luminoso departamento al frente con balcón corrido, cocina integrada con barra de silestone, dormitorio en suite y amenities con piscina en terraza.', 'Buenos Aires', 2, 82, 2, 2, 5, 2021, '2026-10-28 18:00:00', 1),
 (25, 1, 4, 'img/local-cdmx.jpg', 'Local comercial de doble altura en esquina en la colonia Roma Norte de CDMX', 'Local comercial en esquina en Roma Norte', 310000.00, 'Excelente oportunidad de inversión en zona gastronómica y cultural de alta plusvalía. Doble altura, terraza autorizada y dos medios baños.', 'Ciudad de México', 3, 95, 0, 2, 0, 2015, '2026-10-20 15:40:00', 1),
 (26, 1, 5, 'img/garaje-alicante.jpg', 'Garaje cerrado tipo box con espacio para trastero en el barrio de Benalúa Alicante', 'Garaje cerrado con trastero integrado en Benalúa', 21500.00, 'Plaza cerrada con persiana metálica individual, ideal tanto para estacionar vehículo como para almacenamiento seguro con luz propia.', 'Alicante', 1, 22, 0, 0, -1, 2002, '2026-10-12 06:50:00', 1);
 
@@ -145,9 +149,6 @@ CREATE TABLE `mensajes` (
 --
 
 INSERT INTO `mensajes` (`IdMensaje`, `TMensaje`, `Texto`, `Anuncio`, `UsuOrigen`, `UsuDestino`, `FRegistro`) VALUES
-(5, 1, 'Hola, ¿el precio del alquiler del local incluye los gastos de comunidad e IBI? Gracias.', 17, 5, 1, '2026-11-24 11:30:00'),
-(6, 2, 'Buenos días, nos gustaría concertar una visita este viernes por la tarde para ver el ático.', 18, 1, 5, '2026-11-24 13:15:00'),
-(7, 3, 'Buenas tardes, estamos muy interesados en el piso del Mercado Central. ¿Aceptarían 800 €/mes para contrato de larga duración?', 21, 1, 5, '2026-11-25 08:20:00'),
 (8, 2, 'Hola, ¿podría pasar mañana por la mañana a probar si cabe mi coche en la plaza de garaje de Ruzafa?', 20, 1, 1, '2026-11-25 10:05:00');
 
 -- --------------------------------------------------------
@@ -281,8 +282,7 @@ CREATE TABLE `usuarios` (
 --
 
 INSERT INTO `usuarios` (`IdUsuario`, `NomUsuario`, `Clave`, `Email`, `Sexo`, `FNacimiento`, `Ciudad`, `Pais`, `Foto`, `FRegistro`, `Estilo`) VALUES
-(1, 'juana', '1234', 'juana@pi.es', 2, '2006-05-15', 'Alicante', 1, 'img/default.png', '2026-11-24 14:08:53', 3),
-(5, 'Alex', '$2y$10$GyvWfOjaP7jqxqoawYl3me3CXEoxXYJnFt16rsLkhmb/PrKFLWlEa', 'punzi@pi.es', 1, '2006-01-10', 'Alicante', 1, 'img/default.png', '2026-11-25 10:55:32', 3);
+(1, 'juana', '$2y$10$OCMqqBNlQOiKCQ6khoTqJOQP2FxT3JKrLnBOzVPGJ2ZwUHqgXzBJS', 'juana@pi.es', 2, '2006-05-15', 'Alicante', 1, 'img/default.png', '2026-11-24 14:08:53', 3);
 
 --
 -- Indexes for dumped tables
@@ -423,7 +423,7 @@ ALTER TABLE `tiposviviendas`
 -- AUTO_INCREMENT for table `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `IdUsuario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `IdUsuario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- Constraints for dumped tables
@@ -470,3 +470,15 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+
+-- --------------------------------------------------------
+--
+-- Usuario de MySQL con el que la aplicación se conecta a pibd
+-- (mismos datos que en datos/config.ini)
+--
+
+FLUSH PRIVILEGES;
+DROP USER IF EXISTS 'wwwdata'@'localhost';
+CREATE USER 'wwwdata'@'localhost' IDENTIFIED BY 'abc';
+GRANT SELECT, INSERT, UPDATE, DELETE ON pibd.* TO 'wwwdata'@'localhost';
+FLUSH PRIVILEGES;

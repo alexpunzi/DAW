@@ -47,6 +47,12 @@
                     </a>
                 </li>
                 <li>
+                    <a href="<?= e(urlPrivada('exportar_datos.php')); ?>">
+                        <span class="material-symbols-outlined" aria-hidden="true">download</span>
+                        Exportar mis datos
+                    </a>
+                </li>
+                <li>
                     <a href="<?= e(urlPrivada('configurar.php')); ?>">
                         <span class="material-symbols-outlined" aria-hidden="true">palette</span>
                         Configurar

@@ -73,15 +73,6 @@ function validarDatosUsuario(array $datos, array $paises, bool $esEdicion = fals
         $errores['nombre'] = 'El nombre debe tener entre 3 y 15 letras inglesas o números y no puede empezar por un número.';
     }
 
-    if (!$esEdicion) {
-        $apellidos = $campo('apellidos');
-        if ($apellidos === '') {
-            $errores['apellidos'] = 'Debes escribir al menos un apellido.';
-        } elseif (!preg_match('/^[\p{L}]+([ \-\'][\p{L}]+)*$/u', $apellidos)) {
-            $errores['apellidos'] = 'Los apellidos solo pueden tener letras, espacios y guiones.';
-        }
-    }
-
     $pass1 = isset($datos['password']) && is_string($datos['password']) ? $datos['password'] : '';
     $pass2 = isset($datos['confirmar_password']) && is_string($datos['confirmar_password']) ? $datos['confirmar_password'] : '';
     if (!$esEdicion || $pass1 !== '' || $pass2 !== '') {
