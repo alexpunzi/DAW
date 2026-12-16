@@ -10,6 +10,10 @@ $ultimosAnuncios = obtenerUltimosAnuncios(5);
 $title          = "Página principal";
 $esPartePrivada = false; // Carga el menú de navegación pública (nav_publica.php)
 
+$ultimosAnuncios = obtenerUltimosAnuncios(5);
+$escogido        = elegirAnuncioEscogido();   
+$consejo = elegirConsejo(); 
+
 $scriptsExtra = scriptsValidacion([
     'js/utilidades.js',
     'js/validadores.js',
@@ -67,6 +71,9 @@ $mensajesError = [
         </button>
     </form>
 </section>
+
+<?php require "includes/layout/anuncio_escogido.php"; ?>
+<?php require "includes/layout/consejo.php"; ?>
 
 <section>
     <h2>Últimos anuncios publicados</h2>

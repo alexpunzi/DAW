@@ -55,8 +55,22 @@ require_once __DIR__ . "/includes/layout/inicio.php";
 
     <section>
         <h3>Datos introducidos</h3>
+
+            <figure>
+            <img src="<?= e(fotoPerfil($datosPrevios['foto'] ?? null)); ?>"
+                alt="Foto de perfil de <?= e($datosPrevios['nombre'] ?? ''); ?>"
+                width="120"
+                height="120">
+            <figcaption>
+                <?= !empty($datosPrevios['foto'])
+                    ? 'Esta es la foto que has subido.'
+                    : 'No has subido foto: se usará la imagen por defecto.'; ?>
+            </figcaption>
+        </figure>
+        
         <ul>
             <li><strong>Nombre de usuario:</strong> <?= e($datosPrevios['nombre'] ?? ''); ?></li>
+            <li><strong>Apellido/s:</strong> <?= e($datosPrevios['apellidos'] ?? ''); ?></li>
             <li><strong>Email:</strong> <?= e($datosPrevios['email'] ?? ''); ?></li>
             <li><strong>Sexo:</strong> <?= e($mapaSexos[(string)($datosPrevios['sexo'] ?? '')] ?? 'No especificado'); ?></li>
             <li><strong>Fecha de nacimiento:</strong> <?= e(!empty($datosPrevios['fecha_nacimiento']) ? date('d/m/Y', strtotime($datosPrevios['fecha_nacimiento'])) : ''); ?></li>

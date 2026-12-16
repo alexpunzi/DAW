@@ -20,7 +20,9 @@ if (!verificarClave($usuario, $password)) {
     redirigir('darme_baja.php');
 }
 
-//rutas de las fotos subidas por el usuario 
+//rutas de las fotos subidas por el usuario (fotos de sus anuncios y foto de perfil).
+//se leen ANTES del DELETE: después ya no quedarían en la base de datos
+$fotosSubidas = rutasFotosDeUsuario((int)$usuario['id']);
 
 // DELETE del usuario y de todos sus datos (transacción)
 if (!eliminarUsuario((int)$usuario['id'])) {
@@ -28,6 +30,7 @@ if (!eliminarUsuario((int)$usuario['id'])) {
     redirigir('darme_baja.php');
 }
 
+//solo si la BD se ha borrado bien, se borran los ficheros del disco
 foreach ($fotosSubidas as $ruta) {
     borrarImagenSubida($ruta);
 }
@@ -38,7 +41,7 @@ borrarCookiesApp();
 $_SESSION = [];
 session_regenerate_id(true);
 
-//respuesta "Borrado realizado", lo mostramoos en la pagina principal
+//respuesta "Borrado realizado", lo mostramos en la página principal
 flash_set('exito', 'Borrado realizado: tu cuenta y todos tus datos se han eliminado. ¡Hasta pronto, '
     . $usuario['nombre'] . '!');
 redirigir('index.php');

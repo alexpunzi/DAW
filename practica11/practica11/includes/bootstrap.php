@@ -28,6 +28,7 @@ require_once __DIR__ . '/repositorios/carga_paises.php';
 require_once __DIR__ . '/repositorios/carga_mensajes.php';
 require_once __DIR__ . '/repositorios/escritura_anuncios.php';
 require_once __DIR__ . '/servicios/anuncios.php';
+require_once __DIR__ . '/servicios/destacados.php';
 require_once __DIR__ . '/lib/auth.php';
 require_once __DIR__ . '/lib/recordar.php';
 

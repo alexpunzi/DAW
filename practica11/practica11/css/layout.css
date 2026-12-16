@@ -205,3 +205,8 @@ footer nav ul {
 footer nav ul li {
     display: inline-block;
 }
+
+/* Consejo de compra/venta: un borde de color según la importancia */
+.consejo-baja  { border-left: 6px solid #4caf50; }
+.consejo-media { border-left: 6px solid #ff9800; }
+.consejo-alta  { border-left: 6px solid #e53935; }

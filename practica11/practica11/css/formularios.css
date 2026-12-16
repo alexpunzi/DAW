@@ -169,3 +169,44 @@ button[type="reset"] {
     font-size: 0.85em;
     margin-top: 4px;
 }
+
+.input-con-icono {
+    display: flex;
+    align-items: center;
+    width: 100%;               /* Ocupa todo el ancho de su columna */
+    box-sizing: border-box;
+    border: 1px solid #000;    /* Igual que el borde negro de Correo electrónico */
+    border-radius: 6px;        /* Ajusta este valor si tus otros inputs usan otro radio */
+    background-color: #fff;
+    padding: 0 12px;
+}
+
+.input-con-icono:focus-within {
+    border-color: #005fcc;
+    outline: 2px solid rgba(0, 95, 204, 0.2);
+}
+
+.input-con-icono.input-error {
+    border-color: red;
+}
+
+.input-con-icono input {
+    flex: 1;
+    width: 100%;
+    border: none !important;
+    outline: none !important;
+    background: transparent;
+    padding: 12px 0;           /* Dale la misma altura interna que el input de correo */
+    font-size: inherit;
+}
+
+.icono-toggle {
+    cursor: pointer;
+    color: #444;
+    user-select: none;
+    margin-left: 8px;
+}
+
+.icono-toggle:hover {
+    color: #000;
+}

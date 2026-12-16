@@ -2,10 +2,15 @@
 require_once 'includes/bootstrap.php';
 
 $title          = "Panel de Usuario - Inicio";
-$esPartePrivada = true; // Activa la navegación privada (nav_privada.php)
+$esPartePrivada = true; 
 
-// Solo accesible con un usuario identificado (si no, vuelve al formulario de acceso)
 $usuario = requiereUsuario();
+
+$ultimosAnuncios = obtenerUltimosAnuncios(5);
+$escogido        = elegirAnuncioEscogido();  
+$consejo         = elegirConsejo();
+// Solo accesible con un usuario identificado (si no, vuelve al formulario de acceso)
+
 
 // Cargamos los 5 últimos anuncios desde la base de datos
 $ultimosAnuncios = obtenerUltimosAnuncios(5);
@@ -45,6 +50,10 @@ require_once "includes/layout/inicio.php";
         </button>
     </form>
 </section>
+
+<?php require "includes/layout/anuncio_escogido.php"; ?>
+<?php require "includes/layout/consejo.php"; ?>
+
 
 <section>
     <h2>Últimos anuncios publicados</h2>

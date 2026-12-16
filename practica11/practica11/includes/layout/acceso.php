@@ -56,13 +56,22 @@ if ($errorActual === 'vacio') {
                 <span class="material-symbols-outlined" aria-hidden="true">lock</span>
                 Contraseña *
             </label>
-           
-            <input 
-                type="password" 
-                id="login_password" 
-                name="login_password"
-                class="<?= $tieneError ? 'input-error' : ''; ?>"
-            >
+
+            <!-- Este span actúa como la caja del input y toma la columna derecha -->
+            <span class="input-con-icono <?= $tieneError ? 'input-error' : ''; ?>">
+                <input 
+                    type="password" 
+                    id="login_password" 
+                    name="login_password"
+                >
+                <span 
+                    id="toggle_password" 
+                    class="material-symbols-outlined icono-toggle" 
+                    role="button"
+                    tabindex="0"
+                    aria-label="Mostrar contraseña"
+                >visibility</span>
+            </span>
 
             <!-- Mensaje de error específico para la contraseña -->
             <?php if ($tieneError): ?>

@@ -46,6 +46,15 @@ require_once "includes/layout/inicio.php";
     ?>
     <section class="alerta-exito" role="status">
         <p><strong>Modificación realizada.</strong> Tus datos son:</p>
+        
+        <figure>
+            <img src="<?= e(fotoPerfil($usuarioActual['foto'])); ?>"
+                alt="Tu foto de perfil"
+                width="120"
+                height="120">
+            <figcaption>Tu foto de perfil actual.</figcaption>
+        </figure>
+        
         <ul>
             <li><strong>Nombre de usuario:</strong> <?= e($usuarioActual['nombre']); ?></li>
             <li><strong>Email:</strong> <?= e($usuarioActual['email']); ?></li>

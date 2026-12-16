@@ -42,6 +42,25 @@ $claseError = static fn(string $campo): string => !empty($errores[$campo]) ? 'in
         </div>
     </p>
 
+    <?php if (!$esEdicion): ?>
+    <p>
+        <label for="apellidos">
+            <span class="material-symbols-outlined" aria-hidden="true">badge</span>
+            Apellido/s *
+        </label>
+        <div class="campo-con-error">
+            <input type="text" id="apellidos" name="apellidos"
+                value="<?= e($datosPrevios['apellidos'] ?? ''); ?>"
+                class="<?= $claseError('apellidos'); ?>"
+                data-ayuda="ayuda_apellidos" aria-describedby="ayuda_apellidos">
+            <small id="ayuda_apellidos" class="ayuda">
+                Escribe al menos un apellido. Solo letras (con tildes), espacios y guiones.
+            </small>
+            <?php $pintarError('apellidos'); ?>
+        </div>
+    </p>
+    <?php endif; ?>
+
     <p>
         <label for="email">
             <span class="icono-unicode" aria-hidden="true">&#9993;</span>

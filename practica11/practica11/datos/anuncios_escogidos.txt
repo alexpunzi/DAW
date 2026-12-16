@@ -1,0 +1,26 @@
+ID: 2
+EXPERTO: Juan López
+COMENTARIO: No se puede encontrar nada mejor por ese precio en el centro de Alicante.
+---
+
+ID: 18
+EXPERTO: Pedro Pérez
+COMENTARIO: Nos lo quitan de las manos, parece que los regalamos.
+---
+
+ID: 22
+EXPERTO: Marta Ferrer
+COMENTARIO: Un piso modernista con galería en l'Eixample es una joya que no dura en el mercado.
+---
+
+ID: 23
+EXPERTO: Lucía Sempere
+COMENTARIO: Obra nueva con jardín a un precio muy razonable para una familia.
+---
+
+# Este anuncio no existe en la base de datos: sirve para probar
+# que la aplicación no falla si el fichero tiene un IdAnuncio erróneo.
+ID: 999
+EXPERTO: Anuncio inexistente
+COMENTARIO: Este bloque se descarta al comprobar la base de datos.
+---
